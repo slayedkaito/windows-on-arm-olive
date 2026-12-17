@@ -1,0 +1,53 @@
+#include "AcpiHeader.h"
+
+#pragma pack(1)
+typedef struct {
+  UINT8  Revision;
+  UINT16 Length;
+  UINT8  NumberOfGenericAddressRegisters;
+  UINT16 NameSpaceStringLength;
+  UINT16 NameSpaceStringOffset;
+  UINT16 OemDataLength;
+  UINT16 OemDataOffset;
+  UINT16 PortType;
+  UINT16 PortSubtype;
+  UINT16 Reserved;
+  UINT16 BaseAddressRegisterOffset;
+  UINT16 AddressSizeOffset;
+  EFI_ACPI_6_3_GENERIC_ADDRESS_STRUCTURE BaseAddressRegister;
+  UINT32 AddressSize;
+  CHAR8  NamespaceString[16];
+} DBG2_UART_DEVICE;
+
+typedef struct {
+  EFI_ACPI_DESCRIPTION_HEADER Header;
+  UINT32                      OffsetDbgDeviceInfo;
+  UINT32                      NumberDbgDeviceInfo;
+  DBG2_UART_DEVICE            Uart;
+} OLIVE_DBG2_TABLE;
+#pragma pack()
+
+OLIVE_DBG2_TABLE Dbg2 = {
+  OLIVE_ACPI_HEADER (SIGNATURE_32 ('D','B','G','2'), OLIVE_DBG2_TABLE, 0),
+  OFFSET_OF (OLIVE_DBG2_TABLE, Uart),
+  1,
+  {
+    0,
+    sizeof (DBG2_UART_DEVICE),
+    1,
+    11,
+    OFFSET_OF (DBG2_UART_DEVICE, NamespaceString),
+    0,
+    0,
+    0x8000, // Serial port
+    0x000D, // Qualcomm MSM UARTDM
+    0,
+    OFFSET_OF (DBG2_UART_DEVICE, BaseAddressRegister),
+    OFFSET_OF (DBG2_UART_DEVICE, AddressSize),
+    { EFI_ACPI_6_3_SYSTEM_MEMORY, 32, 0, EFI_ACPI_6_3_DWORD, 0x078B0000ULL },
+    0x00000200,
+    "\\_SB_.URT0"
+  }
+};
+
+VOID *CONST ReferenceAcpiTable = &Dbg2;

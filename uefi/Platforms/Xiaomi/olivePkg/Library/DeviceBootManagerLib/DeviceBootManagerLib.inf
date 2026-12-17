@@ -1,0 +1,34 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = DeviceBootManagerLib
+  FILE_GUID                      = 99112233-0004-4004-8004-aabbccdd0104
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 2.7
+  LIBRARY_CLASS                  = DeviceBootManagerLib
+
+[Sources]
+  DeviceBootManagerLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  MsCorePkg/MsCorePkg.dec
+  PcBdsPkg/PcBdsPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  olivePkg/olive.dec
+
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  DevicePathLib
+  IoLib
+  MemoryAllocationLib
+  MsBootOptionsLib
+  UefiBootManagerLib
+  UefiBootServicesTableLib
+  UefiLib
+
+[Protocols]
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gOliveFbDiagProtocolGuid

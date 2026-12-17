@@ -1,0 +1,36 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = OliveOskDxe
+  FILE_GUID                      = 99112233-0012-4012-8012-aabbccdd0112
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 2.6
+  ENTRY_POINT                    = OliveOskInitialize
+
+[Sources]
+  OliveOskDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  olivePkg/olive.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  MemoryAllocationLib
+  PrintLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiAbsolutePointerProtocolGuid               ## CONSUMES
+  gEfiDevicePathProtocolGuid                    ## PRODUCES
+  gEfiGraphicsOutputProtocolGuid                ## CONSUMES
+  gEfiSimpleTextInProtocolGuid                  ## PRODUCES
+  gEfiSimpleTextInputExProtocolGuid             ## PRODUCES
+  gOliveFbDiagProtocolGuid                      ## CONSUMES
+  gOliveOskProtocolGuid                         ## PRODUCES
+
+[Depex]
+  TRUE

@@ -1,0 +1,18 @@
+#include "AcpiHeader.h"
+
+// NOTE: Do NOT set EFI_ACPI_6_3_LOW_POWER_S0_IDLE_CAPABLE without a Qualcomm PEP driver!
+EFI_ACPI_6_3_FIXED_ACPI_DESCRIPTION_TABLE Fadt = {
+  .Header = OLIVE_ACPI_HEADER (
+              EFI_ACPI_6_3_FIXED_ACPI_DESCRIPTION_TABLE_SIGNATURE,
+              EFI_ACPI_6_3_FIXED_ACPI_DESCRIPTION_TABLE,
+              EFI_ACPI_6_3_FIXED_ACPI_DESCRIPTION_TABLE_REVISION
+              ),
+  .PreferredPmProfile = EFI_ACPI_6_3_PM_PROFILE_MOBILE,
+  .Flags              = EFI_ACPI_6_3_WBINVD |
+                        EFI_ACPI_6_3_PWR_BUTTON |
+                        EFI_ACPI_6_3_HW_REDUCED_ACPI,
+  .ArmBootArch        = EFI_ACPI_6_3_ARM_PSCI_COMPLIANT,
+  .MinorVersion       = EFI_ACPI_6_3_FIXED_ACPI_DESCRIPTION_TABLE_MINOR_REVISION
+};
+
+VOID * CONST ReferenceAcpiTable = &Fadt;

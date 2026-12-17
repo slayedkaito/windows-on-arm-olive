@@ -1,0 +1,19 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = PlatformBootOptionsLib
+  FILE_GUID                      = 99112233-0005-4005-8005-aabbccdd0105
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = PlatformBootOptionsLib
+
+[Sources]
+  PlatformBootOptionsLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  ShellPkg/ShellPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+
+[Guids]
+  gUefiShellFileGuid

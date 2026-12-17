@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MangaTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFDF7</item>
+        <item name="android:statusBarColor">#111111</item>
+        <item name="android:navigationBarColor">#111111</item>
+        <item name="android:colorPrimary">#EC4899</item>
+        <item name="android:colorAccent">#10B981</item>
+    </style>
+</resources>

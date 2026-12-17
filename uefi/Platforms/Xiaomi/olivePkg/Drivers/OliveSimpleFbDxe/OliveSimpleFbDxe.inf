@@ -1,0 +1,39 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = OliveSimpleFbDxe
+  FILE_GUID                      = 99112233-0006-4006-8006-aabbccdd0106
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.1
+  ENTRY_POINT                    = OliveSimpleFbDxeInitialize
+
+[Sources]
+  OliveSimpleFbDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  olivePkg/olive.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  MemoryAllocationLib
+  MemoryMapHelperLib
+  PcdLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid                ## PRODUCES
+  gEfiDevicePathProtocolGuid                    ## PRODUCES
+  gOliveFbDiagProtocolGuid                      ## PRODUCES
+
+[FixedPcd]
+  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth
+  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight
+
+[Depex]
+  TRUE

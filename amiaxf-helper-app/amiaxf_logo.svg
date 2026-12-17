@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <!-- Manga Paper Base & Offset Ink Shadow -->
+  <rect x="10" y="10" width="90" height="90" rx="14" fill="#111111"/>
+  <rect x="6" y="6" width="90" height="90" rx="14" fill="#FFFDF7" stroke="#111111" stroke-width="3.2"/>
+
+  <!-- Manga Speedlines & Halftone Accents -->
+  <path d="M12,18 L24,12 M12,26 L20,22 M12,50 L19,48 M84,52 L92,50" stroke="#EC4899" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="15" cy="39" r="1.8" fill="#10B981" opacity="0.65"/>
+  <circle cx="15" cy="45" r="1.4" fill="#10B981" opacity="0.45"/>
+
+  <!-- Windows 11 4-Pane Hard Ink Shadows -->
+  <rect x="27" y="21" width="21" height="18" rx="3" fill="#111111"/>
+  <rect x="52" y="21" width="21" height="18" rx="3" fill="#111111"/>
+  <rect x="27" y="43" width="21" height="18" rx="3" fill="#111111"/>
+  <rect x="52" y="43" width="21" height="18" rx="3" fill="#111111"/>
+
+  <!-- Windows 11 4-Pane Logo (Pink & Emerald Manga Style) -->
+  <rect x="25" y="19" width="21" height="18" rx="3" fill="#EC4899" stroke="#111111" stroke-width="2.6"/>
+  <path d="M29,23 L38,23" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+  <rect x="50" y="19" width="21" height="18" rx="3" fill="#F472B6" stroke="#111111" stroke-width="2.6"/>
+  <path d="M54,23 L61,23" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+  <rect x="25" y="41" width="21" height="18" rx="3" fill="#10B981" stroke="#111111" stroke-width="2.6"/>
+  <path d="M29,45 L38,45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+  <rect x="50" y="41" width="21" height="18" rx="3" fill="#34D399" stroke="#111111" stroke-width="2.6"/>
+  <path d="M54,45 L63,45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Stylish Tilted "Xf" Ribbon Badge Draped Across Top-Right of Windows Logo -->
+  <!-- Ribbon tail & shadow -->
+  <polygon points="62,13 94,16 90,33 58,30" fill="#111111"/>
+  <polygon points="60,11 92,14 88,31 56,28" fill="#10B981" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Cute ribbon notch on right end -->
+  <polygon points="92,14 96,17 90,23 94,30 88,31" fill="#EC4899" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Vector Letter "X" -->
+  <path d="M62,15.5 L71,25 M71,16.2 L62,24.5" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round"/>
+  <!-- Vector Letter "f" -->
+  <path d="M83,17 C80.5,16.5 79,17.8 78.8,20.2 L78.2,26.5 M75.5,21.2 L82.2,21.7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Manga Bottom Ribbon Banner for Katakana "アミア" (Amia) -->
+  <polygon points="15,65 93,62 89,91 12,91" fill="#111111"/>
+  <polygon points="13,63 91,60 87,88 10,88" fill="#111111" stroke="#EC4899" stroke-width="2"/>
+
+  <!-- Vector Katakana: ア (A) -->
+  <path d="M21,69 L38,68 L33,75" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29,73 Q29,80 23,84.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Vector Katakana: ミ (Mi) -->
+  <path d="M44,68 L57,70.5 M44,75 L57,77.5 M43,82 L59,85" fill="none" stroke="#34D399" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Vector Katakana: ア (A) -->
+  <path d="M64,67 L81,66 L76,73" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72,71 Q72,78 66,83" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Manga Sparkle Star -->
+  <path d="M18,24 L20,27.5 L23.5,29 L20,30.5 L18,34 L16,30.5 L12.5,29 L16,27.5 Z" fill="#EC4899" stroke="#111111" stroke-width="1.2"/>
+</svg>

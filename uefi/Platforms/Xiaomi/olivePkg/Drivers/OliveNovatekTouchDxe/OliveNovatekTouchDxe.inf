@@ -1,0 +1,32 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = OliveNovatekTouchDxe
+  FILE_GUID                      = 99112233-0011-4011-8011-aabbccdd0111
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = OliveNovatekTouchInitialize
+
+[Sources]
+  OliveNovatekTouchDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  olivePkg/olive.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DxeServicesLib
+  IoLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiAbsolutePointerProtocolGuid               ## PRODUCES
+  gOliveTouchDiagProtocolGuid                   ## PRODUCES
+
+[Depex]
+  TRUE

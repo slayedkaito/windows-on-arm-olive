@@ -1,0 +1,52 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = OliveFrontPage
+  FILE_GUID                      = 99112233-0008-4008-8008-aabbccdd0108
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 2.6
+  ENTRY_POINT                    = OliveFrontPageEntry
+
+[Sources]
+  OliveFrontPage.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  PcBdsPkg/PcBdsPkg.dec
+  ShellPkg/ShellPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  olivePkg/olive.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  IoLib
+  MemoryAllocationLib
+  PrintLib
+  TimerLib
+  UefiApplicationEntryPoint
+  UefiBootManagerLib
+  UefiBootServicesTableLib
+  UefiLib
+  UefiRuntimeServicesTableLib
+
+[Guids]
+  gEfiAcpi20TableGuid
+  gEfiFileInfoGuid
+  gEfiFileSystemVolumeLabelInfoIdGuid
+  gMsBootPolicyFileGuid
+  gUefiShellFileGuid
+
+[Protocols]
+  gEfiAbsolutePointerProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+  gEmbeddedMmcHostProtocolGuid
+  gOliveFbDiagProtocolGuid
+  gOliveTouchDiagProtocolGuid
+  gOliveOskProtocolGuid

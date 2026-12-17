@@ -1,0 +1,8 @@
+[Defines]
+  DEC_SPECIFICATION              = 0x0001001A
+  PACKAGE_NAME                   = SDM439Pkg
+  PACKAGE_GUID                   = 88112233-4455-4667-8899-aabbccddeeff
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  Include

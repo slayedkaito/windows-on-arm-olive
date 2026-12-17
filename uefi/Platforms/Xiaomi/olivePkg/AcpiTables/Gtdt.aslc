@@ -1,0 +1,30 @@
+#include "AcpiHeader.h"
+
+// CRITICAL FIX FOR HAL_INITIALIZATION_FAILED (0x5C, 0x113, 0x21) in Full Windows 11 ARM64!
+// Binary-verified in ntoskrnl.exe @ 0x1402643b0 (tbnz w8, #0xf) -> 0x1402643d0 (cbz HalpAlwaysOnTimer):
+// Without EFI_ACPI_6_3_GTDT_TIMER_FLAG_ALWAYS_ON_CAPABILITY (BIT2), Windows checks HalpAlwaysOnTimer
+// the instant CPU idle activates after Power service starts -> BugCheck(0x5C, 0x113, 0x21)!
+#define GTDT_TIMER_FLAGS (EFI_ACPI_6_3_GTDT_TIMER_FLAG_TIMER_INTERRUPT_POLARITY | \
+                          EFI_ACPI_6_3_GTDT_TIMER_FLAG_ALWAYS_ON_CAPABILITY)
+
+EFI_ACPI_6_3_GENERIC_TIMER_DESCRIPTION_TABLE Gtdt = {
+  .Header = OLIVE_ACPI_HEADER (
+              EFI_ACPI_6_3_GENERIC_TIMER_DESCRIPTION_TABLE_SIGNATURE,
+              EFI_ACPI_6_3_GENERIC_TIMER_DESCRIPTION_TABLE,
+              EFI_ACPI_6_3_GENERIC_TIMER_DESCRIPTION_TABLE_REVISION
+              ),
+  .CntControlBasePhysicalAddress = 0xFFFFFFFFFFFFFFFFULL,
+  .SecurePL1TimerGSIV            = 18,
+  .SecurePL1TimerFlags           = GTDT_TIMER_FLAGS,
+  .NonSecurePL1TimerGSIV         = 19,
+  .NonSecurePL1TimerFlags        = GTDT_TIMER_FLAGS,
+  .VirtualTimerGSIV              = 20,
+  .VirtualTimerFlags             = GTDT_TIMER_FLAGS,
+  .NonSecurePL2TimerGSIV         = 17,
+  .NonSecurePL2TimerFlags        = GTDT_TIMER_FLAGS,
+  .CntReadBasePhysicalAddress    = 0xFFFFFFFFFFFFFFFFULL,
+  .PlatformTimerCount            = 0,
+  .PlatformTimerOffset           = 0
+};
+
+VOID * CONST ReferenceAcpiTable = &Gtdt;

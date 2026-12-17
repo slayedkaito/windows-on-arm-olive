@@ -1,0 +1,14 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = OlivePlatformThemeLib
+  FILE_GUID                      = 99112233-0009-4009-8009-aabbccdd0109
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = PlatformThemeLib
+
+[Sources]
+  OlivePlatformThemeLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MsGraphicsPkg/MsGraphicsPkg.dec

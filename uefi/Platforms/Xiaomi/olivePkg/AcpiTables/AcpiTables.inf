@@ -1,0 +1,19 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = OliveAcpiTables
+  FILE_GUID                      = aa11bb22-cc33-4d44-ee55-ff6677889900
+  MODULE_TYPE                    = USER_DEFINED
+  VERSION_STRING                 = 2.7
+
+[Sources]
+  Fadt.aslc
+  Madt.aslc
+  Gtdt.aslc
+  Pptt.aslc
+  Dsdt.asl
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  ArmPkg/ArmPkg.dec
+  SDM439Pkg/SDM439Pkg.dec

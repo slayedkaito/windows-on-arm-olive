@@ -1,0 +1,39 @@
+# Build outputs & temp directories
+build/
+work/
+release_assets/
+amiaxf-helper-app/build/
+amiaxf-helper-app/*.idsig
+uefi/Mu-Silicium/
+uefi/out/
+drivers/build/
+drivers/out/
+__pycache__/
+*.pyc
+*.o
+*.obj
+*.bin
+*.fd
+*.log
+*.etl
+
+# Prebuilt images & APKs belong in GitHub Releases, not git history
+*.img
+*.apk
+
+# Private signing keys & personal device backups (NEVER commit)
+*.jks
+*.keystore
+*.key
+*.pfx
+*.p12
+backups/
+
+# Large Windows images & registry hives
+*.esd
+*.wim
+*.iso
+SYSTEM
+SOFTWARE
+NTUSER.DAT
+BCD

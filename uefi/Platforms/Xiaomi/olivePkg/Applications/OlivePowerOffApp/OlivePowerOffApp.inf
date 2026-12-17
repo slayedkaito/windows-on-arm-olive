@@ -1,0 +1,19 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = OlivePowerOffApp
+  FILE_GUID                      = 99112233-0007-4007-8007-aabbccdd0107
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = OlivePowerOffAppEntry
+
+[Sources]
+  OlivePowerOffApp.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib

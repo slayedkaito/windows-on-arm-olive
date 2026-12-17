@@ -1,0 +1,35 @@
+#include "AcpiHeader.h"
+
+#pragma pack(1)
+typedef struct {
+  UINT32 Length;
+  UINT32 VendorId;
+  UINT32 SubvendorId;
+  UINT16 DeviceId;
+  UINT16 SubdeviceId;
+  UINT16 Revision;
+  UINT16 Reserved;
+  UINT32 SharedInfoLength;
+} CSRT_RESOURCE_GROUP_HDR;
+
+typedef struct {
+  EFI_ACPI_DESCRIPTION_HEADER Header;
+  CSRT_RESOURCE_GROUP_HDR     Group;
+} OLIVE_CSRT_TABLE;
+#pragma pack()
+
+OLIVE_CSRT_TABLE Csrt = {
+  OLIVE_ACPI_HEADER (SIGNATURE_32 ('C','S','R','T'), OLIVE_CSRT_TABLE, 0),
+  {
+    sizeof (CSRT_RESOURCE_GROUP_HDR),
+    SIGNATURE_32 ('Q','C','O','M'),
+    0,
+    0x0439,
+    0,
+    1,
+    0,
+    0
+  }
+};
+
+VOID *CONST ReferenceAcpiTable = &Csrt;

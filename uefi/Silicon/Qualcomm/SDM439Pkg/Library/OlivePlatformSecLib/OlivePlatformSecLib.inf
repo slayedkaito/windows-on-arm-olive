@@ -1,0 +1,21 @@
+[Defines]
+  INF_VERSION                    = 0x0001001A
+  BASE_NAME                      = OlivePlatformSecLib
+  FILE_GUID                      = 88112233-0001-4001-8001-aabbccdd0001
+  MODULE_TYPE                    = SEC
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = PlatformSecLib
+
+[Sources]
+  OlivePlatformSecLib.c
+  AArch64/OliveSecHelper.S
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  ArmPkg/ArmPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  IoLib

@@ -1,0 +1,91 @@
+#include "AcpiHeader.h"
+
+#pragma pack(1)
+typedef struct {
+  UINT8  Type;
+  UINT8  Length;
+  UINT16 Reserved;
+  UINT32 Flags;
+  UINT32 Parent;
+  UINT32 AcpiProcessorId;
+  UINT32 NumberOfPrivateResources;
+} PPTT_PROC_NODE;
+
+typedef struct {
+  PPTT_PROC_NODE Node;
+  UINT32         PrivateResources[1];
+} PPTT_CLUSTER_NODE;
+
+typedef struct {
+  PPTT_PROC_NODE Node;
+  UINT32         PrivateResources[2];
+} PPTT_CORE_NODE;
+
+typedef struct {
+  UINT8  Type;
+  UINT8  Length;
+  UINT16 Reserved;
+  UINT32 Flags;
+  UINT32 NextLevelOfCache;
+  UINT32 Size;
+  UINT32 NumberOfSets;
+  UINT8  Associativity;
+  UINT8  Attributes;
+  UINT16 LineSize;
+} PPTT_CACHE_NODE;
+
+typedef struct {
+  EFI_ACPI_DESCRIPTION_HEADER Header;
+  PPTT_PROC_NODE              Package;
+  PPTT_CACHE_NODE             L2Perf;
+  PPTT_CACHE_NODE             L2Eff;
+  PPTT_CLUSTER_NODE           Cluster0;
+  PPTT_CLUSTER_NODE           Cluster1;
+  PPTT_CACHE_NODE             L1I;
+  PPTT_CACHE_NODE             L1D;
+  PPTT_CORE_NODE              Cores[8];
+} OLIVE_PPTT_TABLE;
+#pragma pack()
+
+#define OFF_PKG   ((UINT32)OFFSET_OF (OLIVE_PPTT_TABLE, Package))
+#define OFF_L2P   ((UINT32)OFFSET_OF (OLIVE_PPTT_TABLE, L2Perf))
+#define OFF_L2E   ((UINT32)OFFSET_OF (OLIVE_PPTT_TABLE, L2Eff))
+#define OFF_CL0   ((UINT32)OFFSET_OF (OLIVE_PPTT_TABLE, Cluster0))
+#define OFF_CL1   ((UINT32)OFFSET_OF (OLIVE_PPTT_TABLE, Cluster1))
+#define OFF_L1I   ((UINT32)OFFSET_OF (OLIVE_PPTT_TABLE, L1I))
+#define OFF_L1D   ((UINT32)OFFSET_OF (OLIVE_PPTT_TABLE, L1D))
+
+// Flags: PhysicalPackage=BIT0, AcpiProcessorIdValid=BIT1, NodeIsLeaf=BIT3, IdenticalImpl=BIT4
+#define PPTT_CORE_ENTRY(ClusterOff, Uid) \
+  { { 0, sizeof (PPTT_CORE_NODE), 0, (BIT1 | BIT3), ClusterOff, Uid, 2 }, { OFF_L1I, OFF_L1D } }
+
+// Cache flags: SizeValid|NumSetsValid|AssocValid|AllocValid|CacheTypeValid|WritePolicyValid|LineSizeValid = 0x7F
+OLIVE_PPTT_TABLE Pptt = {
+  OLIVE_ACPI_HEADER (SIGNATURE_32 ('P','P','T','T'), OLIVE_PPTT_TABLE, 2),
+  // Snapdragon 439 (SDM439) SoC Package
+  { 0, sizeof (PPTT_PROC_NODE), 0, BIT0, 0, 0, 0 },
+  // L2 Cache Cluster 0 (512 KB, 16-way, 64B line, unified)
+  { 1, sizeof (PPTT_CACHE_NODE), 0, 0x7F, 0, 524288, 512, 16, 0x0A, 64 },
+  // L2 Cache Cluster 1 (512 KB, 16-way, 64B line, unified)
+  { 1, sizeof (PPTT_CACHE_NODE), 0, 0x7F, 0, 524288, 512, 16, 0x0A, 64 },
+  // Cluster 0 (4x Cortex-A53 @ 1.95 GHz)
+  { { 0, sizeof (PPTT_CLUSTER_NODE), 0, BIT4, OFF_PKG, 0, 1 }, { OFF_L2P } },
+  // Cluster 1 (4x Cortex-A53 @ 1.45 GHz)
+  { { 0, sizeof (PPTT_CLUSTER_NODE), 0, BIT4, OFF_PKG, 1, 1 }, { OFF_L2E } },
+  // L1 Instruction Cache (32 KB, 2-way, 64B line)
+  { 1, sizeof (PPTT_CACHE_NODE), 0, 0x7F, 0, 32768, 256, 2, 0x04, 64 },
+  // L1 Data Cache (32 KB, 4-way, 64B line)
+  { 1, sizeof (PPTT_CACHE_NODE), 0, 0x7F, 0, 32768, 128, 4, 0x02, 64 },
+  {
+    PPTT_CORE_ENTRY (OFF_CL0, 0),
+    PPTT_CORE_ENTRY (OFF_CL0, 1),
+    PPTT_CORE_ENTRY (OFF_CL0, 2),
+    PPTT_CORE_ENTRY (OFF_CL0, 3),
+    PPTT_CORE_ENTRY (OFF_CL1, 4),
+    PPTT_CORE_ENTRY (OFF_CL1, 5),
+    PPTT_CORE_ENTRY (OFF_CL1, 6),
+    PPTT_CORE_ENTRY (OFF_CL1, 7)
+  }
+};
+
+VOID *CONST ReferenceAcpiTable = &Pptt;

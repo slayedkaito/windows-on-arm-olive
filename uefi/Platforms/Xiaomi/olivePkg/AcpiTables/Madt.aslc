@@ -1,0 +1,53 @@
+#include "AcpiHeader.h"
+
+#define GICC_ENTRY(CpuIfNum, Uid, Mpidr) {          \
+  .Type                       = EFI_ACPI_6_3_GIC,   \
+  .Length                     = sizeof (EFI_ACPI_6_3_GIC_STRUCTURE), \
+  .CPUInterfaceNumber         = CpuIfNum,           \
+  .AcpiProcessorUid           = Uid,                \
+  .Flags                      = EFI_ACPI_6_3_GIC_ENABLED, \
+  .PhysicalBaseAddress        = 0x0B002000ULL,      \
+  .VGICMaintenanceInterrupt   = 25,                 \
+  .MPIDR                      = Mpidr               \
+}
+
+#pragma pack(1)
+typedef struct {
+  EFI_ACPI_6_3_MULTIPLE_APIC_DESCRIPTION_TABLE_HEADER Header;
+  EFI_ACPI_6_3_GIC_STRUCTURE                          GicInterfaces[8];
+  EFI_ACPI_6_3_GIC_DISTRIBUTOR_STRUCTURE              GicDistributor;
+} OLIVE_MADT_TABLE;
+#pragma pack()
+
+OLIVE_MADT_TABLE Madt = {
+  .Header = {
+    .Header = OLIVE_ACPI_HEADER (
+                EFI_ACPI_6_3_MULTIPLE_APIC_DESCRIPTION_TABLE_SIGNATURE,
+                OLIVE_MADT_TABLE,
+                EFI_ACPI_6_3_MULTIPLE_APIC_DESCRIPTION_TABLE_REVISION
+                ),
+    .LocalApicAddress = 0,
+    .Flags            = 0
+  },
+  .GicInterfaces = {
+    // Cluster 0 (Little / Eff): MPIDR 0x000..0x003
+    GICC_ENTRY (0, 0, 0x000ULL),
+    GICC_ENTRY (1, 1, 0x001ULL),
+    GICC_ENTRY (2, 2, 0x002ULL),
+    GICC_ENTRY (3, 3, 0x003ULL),
+    // Cluster 1 (Big / Perf): MPIDR 0x100..0x103
+    GICC_ENTRY (4, 4, 0x100ULL),
+    GICC_ENTRY (5, 5, 0x101ULL),
+    GICC_ENTRY (6, 6, 0x102ULL),
+    GICC_ENTRY (7, 7, 0x103ULL),
+  },
+  .GicDistributor = {
+    .Type                = EFI_ACPI_6_3_GICD,
+    .Length              = sizeof (EFI_ACPI_6_3_GIC_DISTRIBUTOR_STRUCTURE),
+    .GicId               = 0,
+    .PhysicalBaseAddress = 0x0B000000ULL,
+    .GicVersion          = EFI_ACPI_6_3_GIC_V2
+  }
+};
+
+VOID * CONST ReferenceAcpiTable = &Madt;
